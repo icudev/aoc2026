@@ -41,6 +41,7 @@ macro_rules! sep_wrapper {
 sep_wrapper!(Lines,  |s| s.lines().collect());
 sep_wrapper!(Blocks, |s| s.split("\n\n").collect());
 sep_wrapper!(Words,  |s| s.split_whitespace().collect());
+sep_wrapper!(Chars,  |s| s.matches(|c: char| !c.is_whitespace()).collect()); 
 sep_wrapper!(Csv,    |s| s.split(',').map(str::trim).collect());
 sep_wrapper!(Nums,   extract_numbers);
 
